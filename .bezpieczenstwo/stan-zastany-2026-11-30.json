@@ -1,0 +1,147 @@
+{
+ "repozytorium": "google_workspace_mcp",
+ "data": "2026-11-30",
+ "narzedzia": {
+  "gitleaks": "8.30.1",
+  "osv-scanner": "2.7.1",
+  "semgrep": "1.186.0 (p/default, bez telemetrii)"
+ },
+ "zasada": "Stan zastany: bramka blokuje tylko znaleziska spoza tej listy; te z listy są w Vikunji (projekt „Bezpieczeństwo — znaleziska”) z terminami.",
+ "sekrety_historia": [
+  "241f0987aefad739ed859d1f96333b54946ed7bc:README.md:curl-auth-header:1039",
+  "e0b94939bf64e06536c92fae4d8d1725e800f560:.github/workflows/ci.yml:generic-api-key:99"
+ ],
+ "biblioteki": [
+  {
+   "plik": "uv.lock",
+   "pakiet": "cryptography",
+   "wersja": "48.0.1",
+   "podatnosci": [
+    "GHSA-g6cj-pr64-35w5",
+    "GHSA-jwv3-5hgf-82ww",
+    "GHSA-m2h6-j472-rp4c",
+    "PYSEC-2026-3552",
+    "PYSEC-2026-3553",
+    "PYSEC-2026-3554"
+   ],
+   "waga": 8.7
+  },
+  {
+   "plik": "uv.lock",
+   "pakiet": "dnspython",
+   "wersja": "2.8.0",
+   "podatnosci": [
+    "GHSA-45c3-73f7-pv4m",
+    "GHSA-vvf4-9x63-8xvv"
+   ],
+   "waga": 7.5
+  }
+ ],
+ "wzorce": [
+  {
+   "regula": "generic.secrets.security.detected-google-oauth-access-token.detected-google-oauth-access-token",
+   "plik": "fastmcp_server.py",
+   "linia": 66,
+   "waga": "ERROR",
+   "odcisk": "d6fb50b60cbf62c0"
+  },
+  {
+   "regula": "generic.secrets.security.detected-google-oauth-access-token.detected-google-oauth-access-token",
+   "plik": "main.py",
+   "linia": 91,
+   "waga": "ERROR",
+   "odcisk": "d6fb50b60cbf62c0"
+  },
+  {
+   "regula": "python.jwt.security.unverified-jwt-decode.unverified-jwt-decode",
+   "plik": "auth/google_auth.py",
+   "linia": 152,
+   "waga": "ERROR",
+   "odcisk": "60a33e6cf5151f2d"
+  },
+  {
+   "regula": "python.jwt.security.unverified-jwt-decode.unverified-jwt-decode",
+   "plik": "auth/google_auth.py",
+   "linia": 1365,
+   "waga": "ERROR",
+   "odcisk": "60a33e6cf5151f2d"
+  },
+  {
+   "regula": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+   "plik": "auth/oauth_callback_server.py",
+   "linia": 227,
+   "waga": "WARNING",
+   "odcisk": "bd7a47354ad63e9f"
+  },
+  {
+   "regula": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+   "plik": "auth/oauth21_session_store.py",
+   "linia": 252,
+   "waga": "WARNING",
+   "odcisk": "bca61d8eb4740743"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/credential_store.py",
+   "linia": 168,
+   "waga": "WARNING",
+   "odcisk": "932739baa92cfc65"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 727,
+   "waga": "WARNING",
+   "odcisk": "2b4d5aade794795c"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 849,
+   "waga": "WARNING",
+   "odcisk": "2cc3867619295bc8"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 949,
+   "waga": "WARNING",
+   "odcisk": "69ce4869d485913f"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 960,
+   "waga": "WARNING",
+   "odcisk": "6e8234e51b20cd6f"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 1118,
+   "waga": "WARNING",
+   "odcisk": "0d672f19871cf7b3"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 1125,
+   "waga": "WARNING",
+   "odcisk": "c39761d41b61218e"
+  },
+  {
+   "regula": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+   "plik": "auth/google_auth.py",
+   "linia": 1135,
+   "waga": "WARNING",
+   "odcisk": "0b82a6fc17cfe210"
+  },
+  {
+   "regula": "python.lang.security.dangerous-globals-use.dangerous-globals-use",
+   "plik": "core/log_formatter.py",
+   "linia": 250,
+   "waga": "WARNING",
+   "odcisk": "cd6acb0b430b6277"
+  }
+ ]
+}
