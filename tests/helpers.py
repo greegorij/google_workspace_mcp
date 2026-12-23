@@ -4,8 +4,8 @@ import io
 import warnings
 
 
-def _make_minimal_pdf(text: str = "Hello World") -> bytes:
-    """Build a tiny valid PDF with one page containing *text* using pypdf."""
+def _make_pdf(texts: list[str], cmap_body: bytes | None = None) -> bytes:
+    """Build a tiny valid PDF with one page per text using pypdf."""
     from pypdf import PdfWriter
     from pypdf.generic import (
         DictionaryObject,
@@ -14,23 +14,6 @@ def _make_minimal_pdf(text: str = "Hello World") -> bytes:
     )
 
     writer = PdfWriter()
-    writer.add_blank_page(width=72, height=72)
-
-    page = writer.pages[0]
-    stream = DecodedStreamObject()
-    stream.set_data(f"BT /F1 12 Tf 10 50 Td ({text}) Tj ET".encode())
-
-    font_dict = DictionaryObject()
-    font_dict[NameObject("/Type")] = NameObject("/Font")
-    font_dict[NameObject("/Subtype")] = NameObject("/Type1")
-    font_dict[NameObject("/BaseFont")] = NameObject("/Helvetica")
-
-    font_res = DictionaryObject()
-    font_res[NameObject("/F1")] = font_dict
-
-    resources = DictionaryObject()
-    resources[NameObject("/Font")] = font_res
-
     add_object = getattr(writer, "add_object", None)
     if add_object is None:
         warnings.warn(
@@ -40,9 +23,37 @@ def _make_minimal_pdf(text: str = "Hello World") -> bytes:
         )
         add_object = writer._add_object
 
-    page[NameObject("/Resources")] = resources
-    page[NameObject("/Contents")] = add_object(stream)
+    to_unicode = None
+    if cmap_body is not None:
+        cmap_stream = DecodedStreamObject()
+        cmap_stream.set_data(b"begincmap\n" + cmap_body + b"endcmap\n")
+        to_unicode = add_object(cmap_stream.flate_encode())
+
+    for text in texts:
+        page = writer.add_blank_page(width=72, height=72)
+        stream = DecodedStreamObject()
+        stream.set_data(f"BT /F1 12 Tf 10 50 Td ({text}) Tj ET".encode())
+
+        font_dict = DictionaryObject()
+        font_dict[NameObject("/Type")] = NameObject("/Font")
+        font_dict[NameObject("/Subtype")] = NameObject("/Type1")
+        font_dict[NameObject("/BaseFont")] = NameObject("/Helvetica")
+        if to_unicode is not None:
+            font_dict[NameObject("/ToUnicode")] = to_unicode
+
+        font_res = DictionaryObject()
+        font_res[NameObject("/F1")] = font_dict
+        resources = DictionaryObject()
+        resources[NameObject("/Font")] = font_res
+
+        page[NameObject("/Resources")] = resources
+        page[NameObject("/Contents")] = add_object(stream)
 
     buf = io.BytesIO()
     writer.write(buf)
     return buf.getvalue()
+
+
+def _make_minimal_pdf(text: str = "Hello World") -> bytes:
+    """Build a tiny valid PDF with one page containing *text* using pypdf."""
+    return _make_pdf([text])
