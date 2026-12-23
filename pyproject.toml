@@ -26,7 +26,7 @@ dependencies = [
  "pyyaml>=6.0.2",
  "cryptography>=49.0.0,<51",
  "defusedxml>=0.7.1",
- "pypdf>=6.10.2",
+ "pypdf>=7.4.2",
  "pytz>=2026.1.post1",
  "markdown-it-py>=3.0.0",
 ]
